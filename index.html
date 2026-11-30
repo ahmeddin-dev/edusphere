@@ -250,6 +250,47 @@ html[dir="rtl"] .brand {
     font-size: 19px;
   }
 }
+
+/* EduSphere School Profile Styling */
+
+#school-profile {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e2e8e2;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+#school-profile input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce3dc;
+  border-radius: 8px;
+  margin-top: 8px;
+  font-size: 14px;
+  background: #fff;
+}
+
+#school-profile label {
+  font-size: 14px;
+  font-weight: bold;
+  display: block;
+  margin-top: 8px;
+}
+
+#school-profile button {
+  background: #203b35;
+  color: white;
+  padding: 13px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#school-profile button:hover {
+  background: #637b65;
+}
+
 </style>
 </head>
 
@@ -312,6 +353,85 @@ html[dir="rtl"] .brand {
          Everything Education. One Platform. Manage your school, teachers and students in one place.
       </p>
     </section>
+
+
+<section id="school-profile" class="card"
+         style="margin-bottom:25px;">
+
+  <h2 data-en="School Profile & Branding"
+      data-ur="اسکول پروفائل اور برانڈنگ">
+    School Profile & Branding
+  </h2>
+
+  <p style="margin:12px 0 20px;color:#78837c;">
+    Enter your school information
+  </p>
+
+  <form id="schoolForm">
+
+    <label>School Logo</label>
+    <input type="file" id="schoolLogo"
+           accept="image/png,image/jpeg,image/webp">
+
+    <img id="logoPreview" alt="School Logo Preview"
+         style="display:none;width:100px;height:100px;
+         object-fit:contain;margin:15px 0;">
+
+    <br><br>
+
+    <label>School Name</label>
+    <input id="schoolName" type="text"
+           placeholder="Enter School Name" required>
+
+    <br><br>
+
+    <label>Principal Name</label>
+    <input id="principalName" type="text"
+           placeholder="Enter Principal Name">
+
+    <br><br>
+
+    <label>School Address</label>
+    <input id="schoolAddress" type="text"
+           placeholder="Enter School Address">
+
+    <br><br>
+
+    <label>Phone Number</label>
+    <input id="schoolPhone" type="tel"
+           placeholder="Enter Phone Number">
+
+    <br><br>
+
+    <label>Email Address</label>
+    <input id="schoolEmail" type="email"
+           placeholder="Enter School Email">
+
+    <br><br>
+
+    <label>Website</label>
+    <input id="schoolWebsite" type="url"
+           placeholder="https://example.com">
+
+    <br><br>
+
+    <label>Academic Session</label>
+    <input id="academicSession" type="text"
+           placeholder="2026-2027">
+
+    <br><br>
+
+    <button type="submit">
+      Save School Profile
+    </button>
+
+    <p id="saveMessage"
+       style="margin-top:15px;color:#398466;">
+    </p>
+
+  </form>
+
+</section>
 
     <h2 class="section-title"
         data-en="Education Management Modules"
@@ -408,6 +528,129 @@ function toggleLanguage() {
   });
 
 }
+
+// =================================
+// EduSphere School Profile System
+// =================================
+
+const logoInput = document.getElementById("schoolLogo");
+const logoPreview = document.getElementById("logoPreview");
+
+let schoolLogoData = "";
+
+// Upload and preview school logo
+
+logoInput.addEventListener("change", function () {
+
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (file.size > 1024 * 1024) {
+    alert("Logo must be smaller than 1 MB.");
+    this.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function (event) {
+    schoolLogoData = event.target.result;
+    logoPreview.src = schoolLogoData;
+    logoPreview.style.display = "block";
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+// Save school information
+
+document.getElementById("schoolForm")
+  .addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const profile = {
+
+      name: document.getElementById("schoolName").value,
+      principal: document.getElementById("principalName").value,
+      address: document.getElementById("schoolAddress").value,
+      phone: document.getElementById("schoolPhone").value,
+      email: document.getElementById("schoolEmail").value,
+      website: document.getElementById("schoolWebsite").value,
+      session: document.getElementById("academicSession").value,
+      logo: schoolLogoData
+
+    };
+
+    try {
+
+      localStorage.setItem(
+        "edusphere_school_profile",
+        JSON.stringify(profile)
+      );
+
+      document.getElementById("saveMessage").textContent =
+        "School Profile saved successfully!";
+
+    } catch (error) {
+
+      alert("Unable to save. Please use a smaller logo.");
+
+    }
+
+});
+
+// Load previously saved school information
+
+try {
+
+  const savedProfile = localStorage.getItem(
+    "edusphere_school_profile"
+  );
+
+  if (savedProfile) {
+
+    const profile = JSON.parse(savedProfile);
+
+    document.getElementById("schoolName").value =
+      profile.name || "";
+
+    document.getElementById("principalName").value =
+      profile.principal || "";
+
+    document.getElementById("schoolAddress").value =
+      profile.address || "";
+
+    document.getElementById("schoolPhone").value =
+      profile.phone || "";
+
+    document.getElementById("schoolEmail").value =
+      profile.email || "";
+
+    document.getElementById("schoolWebsite").value =
+      profile.website || "";
+
+    document.getElementById("academicSession").value =
+      profile.session || "";
+
+    if (profile.logo) {
+
+      schoolLogoData = profile.logo;
+      logoPreview.src = profile.logo;
+      logoPreview.style.display = "block";
+
+    }
+
+  }
+
+} catch (error) {
+
+  console.log("Could not load school profile.");
+
+}
+
 </script>
 
 </body>
