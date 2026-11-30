@@ -2,82 +2,406 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduSphere | School Management</title>
 
-    <title>EduSphere | Education Platform</title>
+<style>
+:root {
+  --green: #203b35;
+  --sage: #71856e;
+  --bg: #f5f6f2;
+  --white: #ffffff;
+  --text: #293b35;
+  --muted: #78837c;
+}
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #F5F6F2;
-            color: #263B35;
-        }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-        header {
-            background: #203B35;
-            color: white;
-            text-align: center;
-            padding: 35px 20px;
-        }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
 
-        .container {
-            max-width: 900px;
-            margin: 50px auto;
-            padding: 20px;
-            text-align: center;
-        }
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
 
-        .card {
-            background: white;
-            padding: 35px;
-            border-radius: 16px;
-            box-shadow: 0 4px 18px #00000012;
-        }
+.sidebar {
+  width: 250px;
+  background: var(--green);
+  color: white;
+  padding: 25px 16px;
+  flex-shrink: 0;
+}
 
-        button {
-            background: #637B65;
-            color: white;
-            padding: 14px 28px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-    </style>
+.brand {
+  padding: 10px 12px 30px;
+  border-bottom: 1px solid #ffffff25;
+}
+
+.brand h1 {
+  font-size: 27px;
+}
+
+.brand p {
+  font-size: 11px;
+  margin-top: 7px;
+  color: #c7d4cb;
+}
+
+.menu-title {
+  color: #b7c8bd;
+  font-size: 11px;
+  margin: 25px 12px 12px;
+  text-transform: uppercase;
+}
+
+.menu a {
+  display: block;
+  text-decoration: none;
+  color: #e3ebe5;
+  padding: 13px 12px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.menu a:hover,
+.menu a.active {
+  background: #ffffff20;
+  color: white;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 32px;
+}
+
+.topbar h2 {
+  font-size: 23px;
+}
+
+.topbar p {
+  color: var(--muted);
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.language {
+  background: white;
+  border: 1px solid #dce3dc;
+  padding: 11px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--green);
+  font-weight: bold;
+}
+
+.welcome {
+  background: var(--green);
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 28px;
+}
+
+.welcome h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #dce7df;
+  line-height: 1.6;
+}
+
+.section-title {
+  margin: 25px 0 17px;
+  font-size: 19px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 13px;
+  border: 1px solid #e8ece6;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 22px #203b3510;
+}
+
+.card .icon {
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 15px;
+  background: #edf3eb;
+  color: #587454;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.footer {
+  margin-top: 35px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+html[dir="rtl"] .sidebar {
+  text-align: right;
+}
+
+html[dir="rtl"] .brand {
+  text-align: right;
+}
+
+@media (max-width: 850px) {
+  .sidebar {
+    width: 200px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .brand {
+    padding: 8px 10px 15px;
+  }
+
+  .menu {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+  }
+
+  .menu a {
+    white-space: nowrap;
+    margin: 0;
+  }
+
+  .menu-title {
+    margin: 15px 8px 10px;
+  }
+
+  .main {
+    padding: 18px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome {
+    padding: 22px;
+  }
+
+  .topbar h2 {
+    font-size: 19px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>EduSphere</h1>
-        <p>School & Teacher Management Platform</p>
-    </header>
+<div class="layout">
 
-    <main class="container">
+  <aside class="sidebar">
 
-        <h2>Everything Education. One Platform.</h2>
+    <div class="brand">
+      <h1>EduSphere</h1>
+      <p>SCHOOL & TEACHER PLATFORM</p>
+    </div>
 
-        <div class="card">
-            <h2>Welcome to EduSphere</h2>
+    <p class="menu-title" data-en="Main Menu" data-ur="مرکزی مینیو">Main Menu</p>
 
-            <p>
-                A smart platform for schools,
-                teachers and students.
-            </p>
+    <nav class="menu">
+      <a href="#dashboard" class="active" data-en="🏠 Dashboard" data-ur="🏠 ڈیش بورڈ">🏠 Dashboard</a>
+      <a href="#students" data-en="👨‍🎓 Students" data-ur="👨‍🎓 طلبہ">👨‍🎓 Students</a>
+      <a href="#teachers" data-en="👨‍🏫 Teachers" data-ur="👨‍🏫 اساتذہ">👨‍🏫 Teachers</a>
+      <a href="#exams" data-en="📝 Examinations" data-ur="📝 امتحانات">📝 Examinations</a>
+      <a href="#worksheets" data-en="📚 Worksheets" data-ur="📚 ورک شیٹس">📚 Worksheets</a>
+      <a href="#results" data-en="📊 Result Cards" data-ur="📊 رزلٹ کارڈز">📊 Result Cards</a>
+      <a href="#lessons" data-en="📖 Lesson Planner" data-ur="📖 سبق کی منصوبہ بندی">📖 Lesson Planner</a>
+    </nav>
 
-            <button onclick="welcomeUser()">
-                Get Started
-            </button>
-        </div>
+  </aside>
 
-    </main>
+  <main class="main" id="dashboard">
 
-    <script>
-        function welcomeUser() {
-            alert("Welcome to EduSphere!");
-        }
-    </script>
+    <div class="topbar">
+      <div>
+        <h2 data-en="Dashboard" data-ur="ڈیش بورڈ">Dashboard</h2>
+        <p data-en="Welcome to your education platform"
+           data-ur="آپ کے تعلیمی پلیٹ فارم میں خوش آمدید">
+           Welcome to your education platform
+        </p>
+      </div>
+
+      <button class="language" onclick="toggleLanguage()">
+        اردو / English
+      </button>
+    </div>
+
+    <section class="welcome">
+      <h2 data-en="Welcome to EduSphere!"
+          data-ur="EduSphere میں خوش آمدید!">
+          Welcome to EduSphere!
+      </h2>
+
+      <p data-en="Everything Education. One Platform. Manage your school, teachers and students in one place."
+         data-ur="تعلیم کی ہر سہولت ایک جگہ۔ اپنے اسکول، اساتذہ اور طلبہ کو ایک ہی جگہ منظم کریں۔">
+         Everything Education. One Platform. Manage your school, teachers and students in one place.
+      </p>
+    </section>
+
+    <h2 class="section-title"
+        data-en="Education Management Modules"
+        data-ur="تعلیمی انتظام کے شعبے">
+        Education Management Modules
+    </h2>
+
+    <div class="grid">
+
+      <section class="card" id="students">
+        <div class="icon">👨‍🎓</div>
+        <h3 data-en="Students Management" data-ur="طلبہ کا انتظام">Students Management</h3>
+        <p data-en="Manage student profiles and school records."
+           data-ur="طلبہ کے پروفائل اور اسکول ریکارڈ منظم کریں۔">
+           Manage student profiles and school records.
+        </p>
+        <span class="status">Coming Soon</span>
+      </section>
+
+      <section class="card" id="teachers">
+        <div class="icon">👨‍🏫</div>
+        <h3 data-en="Teachers Management" data-ur="اساتذہ کا انتظام">Teachers Management</h3>
+        <p data-en="Organize teacher profiles and information."
+           data-ur="اساتذہ کے پروفائل اور معلومات منظم کریں۔">
+           Organize teacher profiles and information.
+        </p>
+        <span class="status">Coming Soon</span>
+      </section>
+
+      <section class="card" id="exams">
+        <div class="icon">📝</div>
+        <h3 data-en="Online Examinations" data-ur="آن لائن امتحانات">Online Examinations</h3>
+        <p data-en="Create tests, MCQs and examinations."
+           data-ur="ٹیسٹ، ایم سی کیوز اور امتحانات بنائیں۔">
+           Create tests, MCQs and examinations.
+        </p>
+        <span class="status">Coming Soon</span>
+      </section>
+
+      <section class="card" id="worksheets">
+        <div class="icon">📚</div>
+        <h3 data-en="Worksheet Generator" data-ur="ورک شیٹ جنریٹر">Worksheet Generator</h3>
+        <p data-en="Generate worksheets for different subjects."
+           data-ur="مختلف مضامین کی ورک شیٹس تیار کریں۔">
+           Generate worksheets for different subjects.
+        </p>
+        <span class="status">Coming Soon</span>
+      </section>
+
+      <section class="card" id="results">
+        <div class="icon">📊</div>
+        <h3 data-en="Result Card Generator" data-ur="رزلٹ کارڈ جنریٹر">Result Card Generator</h3>
+        <p data-en="Create student marksheets and reports."
+           data-ur="طلبہ کی مارک شیٹس اور رپورٹس بنائیں۔">
+           Create student marksheets and reports.
+        </p>
+        <span class="status">Coming Soon</span>
+      </section>
+
+      <section class="card" id="lessons">
+        <div class="icon">📖</div>
+        <h3 data-en="Teacher Lesson Planner" data-ur="ٹیچر لیسن پلانر">Teacher Lesson Planner</h3>
+        <p data-en="Prepare daily and monthly lesson plans."
+           data-ur="روزانہ اور ماہانہ لیسن پلان تیار کریں۔">
+           Prepare daily and monthly lesson plans.
+        </p>
+        <span class="status">Coming Soon</span>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      © 2026 EduSphere. All Rights Reserved.
+    </footer>
+
+  </main>
+
+</div>
+
+<script>
+let currentLanguage = "en";
+
+function toggleLanguage() {
+
+  currentLanguage =
+    currentLanguage === "en" ? "ur" : "en";
+
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir =
+    currentLanguage === "ur" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent = element.dataset[currentLanguage];
+  });
+
+}
+</script>
 
 </body>
 </html>
