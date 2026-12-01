@@ -821,6 +821,70 @@ try {
 
 }
 
+// Student Management System
+
+const studentForm = document.getElementById("studentForm");
+const studentsList = document.getElementById("studentsList");
+
+let students = JSON.parse(
+    localStorage.getItem("edusphere_students") || "[]"
+);
+
+function displayStudents() {
+    studentsList.innerHTML = "";
+
+    students.forEach((student) => {
+        const row = document.createElement("tr");
+
+        [
+            student.rollNumber,
+            student.studentName,
+            student.fatherName,
+            student.studentClass,
+            student.admissionDate
+        ].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        studentsList.appendChild(row);
+    });
+}
+
+studentForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const student = {
+        studentName: document.getElementById("studentName").value.trim(),
+        fatherName: document.getElementById("fatherName").value.trim(),
+        rollNumber: document.getElementById("rollNumber").value.trim(),
+        studentClass: document.getElementById("studentClass").value,
+        admissionDate: document.getElementById("admissionDate").value
+    };
+
+    if (Object.values(student).some(value => !value)) {
+        alert("Please fill all student details.");
+        return;
+    }
+
+    students.push(student);
+
+    localStorage.setItem(
+        "edusphere_students",
+        JSON.stringify(students)
+    );
+
+    displayStudents();
+
+    studentForm.reset();
+
+    alert("Student record saved successfully!");
+});
+
+// Display previously saved students
+displayStudents();
+
 </script>
 
 </body>
