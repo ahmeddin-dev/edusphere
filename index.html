@@ -291,6 +291,115 @@ html[dir="rtl"] .brand {
   background: #637b65;
 }
 
+
+/* Student Management Styling */
+
+#student-management {
+    background: #ffffff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+#student-management h2 {
+    color: #203b35;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+#student-management h3 {
+    color: #203b35;
+    margin: 22px 0 15px;
+}
+
+#studentForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+#studentForm label {
+    font-weight: bold;
+    color: #293b35;
+    font-size: 14px;
+}
+
+#studentForm input,
+#studentForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5ddd8;
+    border-radius: 7px;
+    font-size: 14px;
+    background: #ffffff;
+}
+
+#studentForm input:focus,
+#studentForm select:focus {
+    outline: none;
+    border-color: #203b35;
+    box-shadow: 0 0 4px rgba(32,59,53,0.2);
+}
+
+#studentForm button {
+    grid-column: 1 / -1;
+    background: #203b35;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#studentForm button:hover {
+    background: #637b65;
+}
+
+#studentsTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+
+#studentsTable th,
+#studentsTable td {
+    border: 1px solid #e1e7e3;
+    padding: 12px;
+    text-align: left;
+}
+
+#studentsTable th {
+    background: #203b35;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    #student-management {
+        padding: 15px;
+    }
+
+    #studentForm {
+        grid-template-columns: 1fr;
+    }
+
+    #studentForm button {
+        grid-column: 1;
+    }
+
+    #studentsTable {
+        font-size: 12px;
+    }
+
+    #studentsTable th,
+    #studentsTable td {
+        padding: 7px;
+    }
+}
+
 </style>
 </head>
 
@@ -502,6 +611,67 @@ html[dir="rtl"] .brand {
       </section>
 
     </div>
+
+   
+<!-- Student Management Section -->
+<section class="card" id="student-management">
+
+    <h2>Student Management</h2>
+    <p>Register and manage school students.</p>
+
+    <h3>Student Registration Form</h3>
+
+    <form id="studentForm">
+
+        <label>Student Name</label>
+        <input type="text" id="studentName"
+        placeholder="Enter Student Name" required>
+
+        <label>Father Name</label>
+        <input type="text" id="fatherName"
+        placeholder="Enter Father Name" required>
+
+        <label>Roll Number</label>
+        <input type="text" id="rollNumber"
+        placeholder="Enter Roll Number" required>
+
+        <label>Class</label>
+        <select id="studentClass" required>
+            <option value="">Select Class</option>
+            <option>Class 1</option>
+            <option>Class 2</option>
+            <option>Class 3</option>
+            <option>Class 4</option>
+            <option>Class 5</option>
+            <option>Class 6</option>
+            <option>Class 7</option>
+            <option>Class 8</option>
+        </select>
+
+        <label>Admission Date</label>
+        <input type="date" id="admissionDate" required>
+
+        <button type="submit">Save Student</button>
+
+    </form>
+
+    <h3>Students Records</h3>
+
+    <table id="studentsTable">
+        <thead>
+            <tr>
+                <th>Roll No.</th>
+                <th>Student Name</th>
+                <th>Father Name</th>
+                <th>Class</th>
+                <th>Admission Date</th>
+            </tr>
+        </thead>
+        <tbody id="studentsList">
+        </tbody>
+    </table>
+
+</section>
 
     <footer class="footer">
       © 2026 EduSphere. All Rights Reserved.
