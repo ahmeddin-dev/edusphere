@@ -656,7 +656,11 @@ html[dir="rtl"] .brand {
     </form>
 
     <h3>Students Records</h3>
-
+<input
+    type="text"
+    id="studentSearch"
+    placeholder="Search by Student Name or Roll Number..."
+>
     <table id="studentsTable">
         <thead>
             <tr>
@@ -943,7 +947,18 @@ studentForm.addEventListener("submit", function(event) {
 
 // Display previously saved students
 displayStudents();
+// Student Search Functionality
+document.getElementById("studentSearch").addEventListener("input", function () {
+    const searchValue = this.value.toLowerCase().trim();
 
+    const rows = studentsList.querySelectorAll("tr");
+
+    rows.forEach(row => {
+        const rowText = row.textContent.toLowerCase();
+
+        row.style.display = rowText.includes(searchValue) ? "" : "none";
+    });
+});
 </script>
 
 </body>
