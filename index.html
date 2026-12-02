@@ -1,965 +1,553 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#203b35">
 <title>EduSphere | School Management</title>
-
 <style>
-:root {
-  --green: #203b35;
-  --sage: #71856e;
-  --bg: #f5f6f2;
-  --white: #ffffff;
-  --text: #293b35;
-  --muted: #78837c;
+:root{--green:#203b35;--dark:#172f2a;--sage:#71856e;--bg:#f4f6f2;--text:#293b35;--muted:#78837c;--border:#dfe7e1;--red:#b42318;--shadow:0 8px 28px rgba(32,59,53,.07)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;flex:0 0 245px;background:var(--green);color:white;padding:24px 15px}
+.brand{padding:8px 11px 23px;border-bottom:1px solid #ffffff26}
+.brand h1{margin:0;font-size:27px}
+.brand p{margin:5px 0 0;color:#c7d4cb;font-size:10px;letter-spacing:.7px}
+.menu-title{margin:25px 11px 10px;color:#b7c8bd;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+.menu{display:grid;gap:5px}
+.menu a{display:block;padding:11px 12px;border-radius:9px;color:#e3ebe5;text-decoration:none;font-size:13px}
+.menu a:hover,.menu a.active{background:#ffffff22;color:white}
+.main{flex:1;min-width:0;padding:26px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}
+.topbar h2{margin:0;font-size:23px}
+.topbar p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.btn,.language{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 15px;border:1px solid var(--border);border-radius:9px;background:white;color:var(--green);font-weight:bold;transition:.2s}
+.btn:hover,.language:hover{border-color:var(--sage);transform:translateY(-1px)}
+.primary{background:var(--green);border-color:var(--green);color:white}
+.primary:hover{background:var(--dark);color:white}
+.danger{background:#fff1f0;border-color:#f0c8c5;color:var(--red)}
+.small{min-height:32px;padding:6px 10px;font-size:12px}
+.welcome{padding:26px 29px;margin-bottom:24px;border-radius:14px;background:linear-gradient(120deg,var(--green),#31564b);color:white;box-shadow:var(--shadow)}
+.welcome h2{margin:0 0 7px;font-size:23px}
+.welcome p{margin:0;color:#dce7df;font-size:14px}
+.panel{padding:23px;margin-bottom:24px;border:1px solid #e7ece7;border-radius:14px;background:white;box-shadow:var(--shadow)}
+.heading{margin-bottom:18px}
+.heading h2{margin:0;color:var(--green);font-size:21px}
+.heading p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.section-title{margin:25px 0 15px;color:var(--green);font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.field{min-width:0}
+.field label{display:block;margin-bottom:6px;font-size:13px;font-weight:bold}
+.field input,.field select,.search-input{width:100%;min-height:43px;padding:10px 12px;border:1px solid #d6e0d9;border-radius:8px;background:white;color:var(--text);outline:none}
+.field input:focus,.field select:focus,.search-input:focus{border-color:var(--sage);box-shadow:0 0 0 3px #71856e20}
+.full{grid-column:1/-1}
+.logo-row{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.logo-preview{display:none;width:82px;height:82px;object-fit:contain;padding:5px;border:1px solid var(--border);border-radius:10px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.message{min-height:20px;margin:10px 0 0;color:#28734f;font-size:13px}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:24px}
+.module{padding:19px;border:1px solid #e5ebe5;border-radius:12px;background:white;transition:.2s}
+.module:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.module .icon{font-size:25px;margin-bottom:9px}
+.module h3{margin:0 0 6px;color:var(--green);font-size:15px}
+.module p{margin:0;color:var(--muted);font-size:12px}
+.tag{display:inline-block;margin-top:12px;padding:4px 9px;border-radius:20px;background:#edf3eb;color:#587454;font-size:10px;font-weight:bold}
+.student-title{margin:20px 0 13px;color:var(--green);font-size:15px}
+.note{display:none;margin:0 0 13px;padding:10px 12px;border:1px solid #d7e5d8;border-radius:8px;background:#f1f7f0;color:#365c3c;font-size:13px}
+.student-grid .actions{grid-column:1/-1;margin-top:0}
+.searchbar{display:flex;gap:10px;margin:12px 0 9px}
+.searchbox{position:relative;flex:1;min-width:0}
+.searchbox span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#849189}
+.search-input{padding-left:37px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:9px 0 13px;color:var(--muted);font-size:12px}
+.meta strong{color:var(--green)}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:9px}
+table{width:100%;min-width:740px;border-collapse:collapse;background:white}
+th,td{padding:12px 13px;border-bottom:1px solid #e6ece7;text-align:left;font-size:13px}
+th{background:var(--green);color:white;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8faf7}
+.row-actions{display:flex;gap:6px;white-space:nowrap}
+.empty{display:none;padding:25px 15px;text-align:center;color:var(--muted);font-size:14px}
+.footer{padding:12px 0 4px;text-align:center;color:var(--muted);font-size:12px}
+html[dir=rtl] body{text-align:right}
+html[dir=rtl] th,html[dir=rtl] td{text-align:right}
+html[dir=rtl] .search-input{padding:10px 37px 10px 12px}
+html[dir=rtl] .searchbox span{left:auto;right:13px}
+@media(max-width:1000px){
+.sidebar{width:210px;flex-basis:210px}
+.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.main{padding:20px}
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@media(max-width:700px){
+.layout{display:block}
+.sidebar{width:100%;padding:13px;min-height:auto}
+.brand{padding:5px 8px 12px}
+.brand h1{font-size:22px}
+.menu-title{margin:13px 8px 8px}
+.menu{display:flex;overflow-x:auto}
+.menu a{flex:0 0 auto;padding:9px 10px;font-size:12px}
+.main{padding:15px}
+.topbar h2{font-size:20px}
+.welcome{padding:21px}
+.panel{padding:16px}
+.module-grid,.grid{grid-template-columns:1fr}
+.full,.student-grid .actions{grid-column:auto}
+.searchbar{flex-direction:column}
+.searchbar .btn{width:100%}
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-}
-
-.layout {
-  display: flex;
-  min-height: 100vh;
-}
-
-.sidebar {
-  width: 250px;
-  background: var(--green);
-  color: white;
-  padding: 25px 16px;
-  flex-shrink: 0;
-}
-
-.brand {
-  padding: 10px 12px 30px;
-  border-bottom: 1px solid #ffffff25;
-}
-
-.brand h1 {
-  font-size: 27px;
-}
-
-.brand p {
-  font-size: 11px;
-  margin-top: 7px;
-  color: #c7d4cb;
-}
-
-.menu-title {
-  color: #b7c8bd;
-  font-size: 11px;
-  margin: 25px 12px 12px;
-  text-transform: uppercase;
-}
-
-.menu a {
-  display: block;
-  text-decoration: none;
-  color: #e3ebe5;
-  padding: 13px 12px;
-  border-radius: 8px;
-  margin-bottom: 5px;
-  font-size: 14px;
-}
-
-.menu a:hover,
-.menu a.active {
-  background: #ffffff20;
-  color: white;
-}
-
-.main {
-  flex: 1;
-  min-width: 0;
-  padding: 28px;
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 32px;
-}
-
-.topbar h2 {
-  font-size: 23px;
-}
-
-.topbar p {
-  color: var(--muted);
-  margin-top: 6px;
-  font-size: 13px;
-}
-
-.language {
-  background: white;
-  border: 1px solid #dce3dc;
-  padding: 11px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  color: var(--green);
-  font-weight: bold;
-}
-
-.welcome {
-  background: var(--green);
-  color: white;
-  padding: 30px;
-  border-radius: 15px;
-  margin-bottom: 28px;
-}
-
-.welcome h2 {
-  font-size: 25px;
-  margin-bottom: 10px;
-}
-
-.welcome p {
-  color: #dce7df;
-  line-height: 1.6;
-}
-
-.section-title {
-  margin: 25px 0 17px;
-  font-size: 19px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 13px;
-  border: 1px solid #e8ece6;
-  transition: 0.2s;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 22px #203b3510;
-}
-
-.card .icon {
-  font-size: 27px;
-  margin-bottom: 15px;
-}
-
-.card h3 {
-  font-size: 16px;
-  margin-bottom: 9px;
-}
-
-.card p {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.status {
-  display: inline-block;
-  margin-top: 15px;
-  background: #edf3eb;
-  color: #587454;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-}
-
-.footer {
-  margin-top: 35px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-html[dir="rtl"] .sidebar {
-  text-align: right;
-}
-
-html[dir="rtl"] .brand {
-  text-align: right;
-}
-
-@media (max-width: 850px) {
-  .sidebar {
-    width: 200px;
-  }
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
-  .layout {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-    padding: 15px;
-  }
-
-  .brand {
-    padding: 8px 10px 15px;
-  }
-
-  .menu {
-    display: flex;
-    overflow-x: auto;
-    gap: 5px;
-  }
-
-  .menu a {
-    white-space: nowrap;
-    margin: 0;
-  }
-
-  .menu-title {
-    margin: 15px 8px 10px;
-  }
-
-  .main {
-    padding: 18px;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .welcome {
-    padding: 22px;
-  }
-
-  .topbar h2 {
-    font-size: 19px;
-  }
-}
-
-/* EduSphere School Profile Styling */
-
-#school-profile {
-  background: #ffffff;
-  padding: 25px;
-  border-radius: 12px;
-  border: 1px solid #e2e8e2;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-}
-
-#school-profile input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #dce3dc;
-  border-radius: 8px;
-  margin-top: 8px;
-  font-size: 14px;
-  background: #fff;
-}
-
-#school-profile label {
-  font-size: 14px;
-  font-weight: bold;
-  display: block;
-  margin-top: 8px;
-}
-
-#school-profile button {
-  background: #203b35;
-  color: white;
-  padding: 13px 24px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-#school-profile button:hover {
-  background: #637b65;
-}
-
-
-/* Student Management Styling */
-
-#student-management {
-    background: #ffffff;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-}
-
-#student-management h2 {
-    color: #203b35;
-    font-size: 25px;
-    margin-bottom: 10px;
-}
-
-#student-management h3 {
-    color: #203b35;
-    margin: 22px 0 15px;
-}
-
-#studentForm {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-#studentForm label {
-    font-weight: bold;
-    color: #293b35;
-    font-size: 14px;
-}
-
-#studentForm input,
-#studentForm select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #d5ddd8;
-    border-radius: 7px;
-    font-size: 14px;
-    background: #ffffff;
-}
-
-#studentForm input:focus,
-#studentForm select:focus {
-    outline: none;
-    border-color: #203b35;
-    box-shadow: 0 0 4px rgba(32,59,53,0.2);
-}
-
-#studentForm button {
-    grid-column: 1 / -1;
-    background: #203b35;
-    color: white;
-    padding: 13px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-#studentForm button:hover {
-    background: #637b65;
-}
-
-#studentsTable {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-    background: white;
-}
-
-#studentsTable th,
-#studentsTable td {
-    border: 1px solid #e1e7e3;
-    padding: 12px;
-    text-align: left;
-}
-
-#studentsTable th {
-    background: #203b35;
-    color: white;
-}
-
-@media (max-width: 768px) {
-    #student-management {
-        padding: 15px;
-    }
-
-    #studentForm {
-        grid-template-columns: 1fr;
-    }
-
-    #studentForm button {
-        grid-column: 1;
-    }
-
-    #studentsTable {
-        font-size: 12px;
-    }
-
-    #studentsTable th,
-    #studentsTable td {
-        padding: 7px;
-    }
-}
-
 </style>
 </head>
-
 <body>
-
 <div class="layout">
-
-  <aside class="sidebar">
-
-    <div class="brand">
-      <h1>EduSphere</h1>
-      <p>SCHOOL & TEACHER PLATFORM</p>
-    </div>
-
-    <p class="menu-title" data-en="Main Menu" data-ur="مرکزی مینیو">Main Menu</p>
-
-    <nav class="menu">
-      <a href="#dashboard" class="active" data-en="🏠 Dashboard" data-ur="🏠 ڈیش بورڈ">🏠 Dashboard</a>
-      <a href="#students" data-en="👨‍🎓 Students" data-ur="👨‍🎓 طلبہ">👨‍🎓 Students</a>
-      <a href="#teachers" data-en="👨‍🏫 Teachers" data-ur="👨‍🏫 اساتذہ">👨‍🏫 Teachers</a>
-      <a href="#exams" data-en="📝 Examinations" data-ur="📝 امتحانات">📝 Examinations</a>
-      <a href="#worksheets" data-en="📚 Worksheets" data-ur="📚 ورک شیٹس">📚 Worksheets</a>
-      <a href="#results" data-en="📊 Result Cards" data-ur="📊 رزلٹ کارڈز">📊 Result Cards</a>
-      <a href="#lessons" data-en="📖 Lesson Planner" data-ur="📖 سبق کی منصوبہ بندی">📖 Lesson Planner</a>
-      
-<a href="#school-profile"
-   data-en="🏫 School Profile"
-   data-ur="🏫 اسکول پروفائل">
-   🏫 School Profile
-</a>
-
-    </nav>
-
-  </aside>
-
-  <main class="main" id="dashboard">
-
-    <div class="topbar">
-      <div>
-        <h2 data-en="Dashboard" data-ur="ڈیش بورڈ">Dashboard</h2>
-        <p data-en="Welcome to your education platform"
-           data-ur="آپ کے تعلیمی پلیٹ فارم میں خوش آمدید">
-           Welcome to your education platform
-        </p>
-      </div>
-
-      <button class="language" onclick="toggleLanguage()">
-        اردو / English
-      </button>
-    </div>
-
-    <section class="welcome">
-      <h2 data-en="Welcome to EduSphere!"
-          data-ur="EduSphere میں خوش آمدید!">
-          Welcome to EduSphere!
-      </h2>
-
-      <p data-en="Everything Education. One Platform. Manage your school, teachers and students in one place."
-         data-ur="تعلیم کی ہر سہولت ایک جگہ۔ اپنے اسکول، اساتذہ اور طلبہ کو ایک ہی جگہ منظم کریں۔">
-         Everything Education. One Platform. Manage your school, teachers and students in one place.
-      </p>
-    </section>
-
-
-<section id="school-profile" class="card"
-         style="margin-bottom:25px;">
-
-  <h2 data-en="School Profile & Branding"
-      data-ur="اسکول پروفائل اور برانڈنگ">
-    School Profile & Branding
-  </h2>
-
-  <p style="margin:12px 0 20px;color:#78837c;">
-    Enter your school information
-  </p>
-
-  <form id="schoolForm">
-
-    <label>School Logo</label>
-    <input type="file" id="schoolLogo"
-           accept="image/png,image/jpeg,image/webp">
-
-    <img id="logoPreview" alt="School Logo Preview"
-         style="display:none;width:100px;height:100px;
-         object-fit:contain;margin:15px 0;">
-
-    <br><br>
-
-    <label>School Name</label>
-    <input id="schoolName" type="text"
-           placeholder="Enter School Name" required>
-
-    <br><br>
-
-    <label>Principal Name</label>
-    <input id="principalName" type="text"
-           placeholder="Enter Principal Name">
-
-    <br><br>
-
-    <label>School Address</label>
-    <input id="schoolAddress" type="text"
-           placeholder="Enter School Address">
-
-    <br><br>
-
-    <label>Phone Number</label>
-    <input id="schoolPhone" type="tel"
-           placeholder="Enter Phone Number">
-
-    <br><br>
-
-    <label>Email Address</label>
-    <input id="schoolEmail" type="email"
-           placeholder="Enter School Email">
-
-    <br><br>
-
-    <label>Website</label>
-    <input id="schoolWebsite" type="url"
-           placeholder="https://example.com">
-
-    <br><br>
-
-    <label>Academic Session</label>
-    <input id="academicSession" type="text"
-           placeholder="2026-2027">
-
-    <br><br>
-
-    <button type="submit">
-      Save School Profile
-    </button>
-
-    <p id="saveMessage"
-       style="margin-top:15px;color:#398466;">
-    </p>
-
-  </form>
-
-</section>
-
-    <h2 class="section-title"
-        data-en="Education Management Modules"
-        data-ur="تعلیمی انتظام کے شعبے">
-        Education Management Modules
-    </h2>
-
-    <div class="grid">
-
-      <section class="card" id="students">
-        <div class="icon">👨‍🎓</div>
-        <h3 data-en="Students Management" data-ur="طلبہ کا انتظام">Students Management</h3>
-        <p data-en="Manage student profiles and school records."
-           data-ur="طلبہ کے پروفائل اور اسکول ریکارڈ منظم کریں۔">
-           Manage student profiles and school records.
-        </p>
-        <span class="status">Coming Soon</span>
-      </section>
-
-      <section class="card" id="teachers">
-        <div class="icon">👨‍🏫</div>
-        <h3 data-en="Teachers Management" data-ur="اساتذہ کا انتظام">Teachers Management</h3>
-        <p data-en="Organize teacher profiles and information."
-           data-ur="اساتذہ کے پروفائل اور معلومات منظم کریں۔">
-           Organize teacher profiles and information.
-        </p>
-        <span class="status">Coming Soon</span>
-      </section>
-
-      <section class="card" id="exams">
-        <div class="icon">📝</div>
-        <h3 data-en="Online Examinations" data-ur="آن لائن امتحانات">Online Examinations</h3>
-        <p data-en="Create tests, MCQs and examinations."
-           data-ur="ٹیسٹ، ایم سی کیوز اور امتحانات بنائیں۔">
-           Create tests, MCQs and examinations.
-        </p>
-        <span class="status">Coming Soon</span>
-      </section>
-
-      <section class="card" id="worksheets">
-        <div class="icon">📚</div>
-        <h3 data-en="Worksheet Generator" data-ur="ورک شیٹ جنریٹر">Worksheet Generator</h3>
-        <p data-en="Generate worksheets for different subjects."
-           data-ur="مختلف مضامین کی ورک شیٹس تیار کریں۔">
-           Generate worksheets for different subjects.
-        </p>
-        <span class="status">Coming Soon</span>
-      </section>
-
-      <section class="card" id="results">
-        <div class="icon">📊</div>
-        <h3 data-en="Result Card Generator" data-ur="رزلٹ کارڈ جنریٹر">Result Card Generator</h3>
-        <p data-en="Create student marksheets and reports."
-           data-ur="طلبہ کی مارک شیٹس اور رپورٹس بنائیں۔">
-           Create student marksheets and reports.
-        </p>
-        <span class="status">Coming Soon</span>
-      </section>
-
-      <section class="card" id="lessons">
-        <div class="icon">📖</div>
-        <h3 data-en="Teacher Lesson Planner" data-ur="ٹیچر لیسن پلانر">Teacher Lesson Planner</h3>
-        <p data-en="Prepare daily and monthly lesson plans."
-           data-ur="روزانہ اور ماہانہ لیسن پلان تیار کریں۔">
-           Prepare daily and monthly lesson plans.
-        </p>
-        <span class="status">Coming Soon</span>
-      </section>
-
-    </div>
-
-   
-<!-- Student Management Section -->
-<section class="card" id="student-management">
-
-    <h2>Student Management</h2>
-    <p>Register and manage school students.</p>
-
-    <h3>Student Registration Form</h3>
-
-    <form id="studentForm">
-
-        <label>Student Name</label>
-        <input type="text" id="studentName"
-        placeholder="Enter Student Name" required>
-
-        <label>Father Name</label>
-        <input type="text" id="fatherName"
-        placeholder="Enter Father Name" required>
-
-        <label>Roll Number</label>
-        <input type="text" id="rollNumber"
-        placeholder="Enter Roll Number" required>
-
-        <label>Class</label>
-        <select id="studentClass" required>
-            <option value="">Select Class</option>
-            <option>Class 1</option>
-            <option>Class 2</option>
-            <option>Class 3</option>
-            <option>Class 4</option>
-            <option>Class 5</option>
-            <option>Class 6</option>
-            <option>Class 7</option>
-            <option>Class 8</option>
-        </select>
-
-        <label>Admission Date</label>
-        <input type="date" id="admissionDate" required>
-
-        <button type="submit">Save Student</button>
-
-    </form>
-
-    <h3>Students Records</h3>
-<input
-    type="text"
-    id="studentSearch"
-    placeholder="Search by Student Name or Roll Number..."
->
-    <table id="studentsTable">
-        <thead>
-            <tr>
-                <th>Roll No.</th>
-                <th>Student Name</th>
-                <th>Father Name</th>
-                <th>Class</th>
-                <th>Admission Date</th>
-              <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="studentsList">
-        </tbody>
-    </table>
-
-</section>
-
-    <footer class="footer">
-      © 2026 EduSphere. All Rights Reserved.
-    </footer>
-
-  </main>
-
+<aside class="sidebar">
+<div class="brand">
+<h1>EduSphere</h1>
+<p>SCHOOL &amp; TEACHER PLATFORM</p>
 </div>
-
+<p class="menu-title" data-en="Main Menu" data-ur="مرکزی مینیو">Main Menu</p>
+<nav class="menu">
+<a href="#dashboard" class="active" data-en="🏠 Dashboard" data-ur="🏠 ڈیش بورڈ">🏠 Dashboard</a>
+<a href="#students" data-en="👨‍🎓 Students" data-ur="👨‍🎓 طلبہ">👨‍🎓 Students</a>
+<a href="#teachers" data-en="👨‍🏫 Teachers" data-ur="👨‍🏫 اساتذہ">👨‍🏫 Teachers</a>
+<a href="#exams" data-en="📝 Examinations" data-ur="📝 امتحانات">📝 Examinations</a>
+<a href="#worksheets" data-en="📚 Worksheets" data-ur="📚 ورک شیٹس">📚 Worksheets</a>
+<a href="#results" data-en="📊 Result Cards" data-ur="📊 رزلٹ کارڈز">📊 Result Cards</a>
+<a href="#lessons" data-en="📖 Lesson Planner" data-ur="📖 سبق کی منصوبہ بندی">📖 Lesson Planner</a>
+<a href="#school-profile" data-en="🏫 School Profile" data-ur="🏫 اسکول پروفائل">🏫 School Profile</a>
+</nav>
+</aside>
+<main class="main" id="dashboard">
+<header class="topbar">
+<div>
+<h2 data-en="Dashboard" data-ur="ڈیش بورڈ">Dashboard</h2>
+<p data-en="Welcome to your education platform" data-ur="آپ کے تعلیمی پلیٹ فارم میں خوش آمدید">Welcome to your education platform</p>
+</div>
+<button class="language" id="languageToggle" type="button">اردو / English</button>
+</header>
+<section class="welcome">
+<h2 data-en="Welcome to EduSphere!" data-ur="EduSphere میں خوش آمدید!">Welcome to EduSphere!</h2>
+<p data-en="Everything Education. One Platform. Manage your school, teachers and students in one place." data-ur="تعلیم کی ہر سہولت ایک جگہ۔ اپنے اسکول، اساتذہ اور طلبہ کو ایک ہی جگہ منظم کریں۔">Everything Education. One Platform. Manage your school, teachers and students in one place.</p>
+</section>
+<section class="panel" id="school-profile">
+<div class="heading">
+<h2 data-en="School Profile & Branding" data-ur="اسکول پروفائل اور برانڈنگ">School Profile &amp; Branding</h2>
+<p data-en="Add your school's information and identity" data-ur="اپنے اسکول کی معلومات اور شناخت درج کریں">Add your school's information and identity</p>
+</div>
+<form id="schoolForm">
+<div class="grid">
+<div class="field full">
+<label for="schoolLogo">School Logo</label>
+<div class="logo-row">
+<input type="file" id="schoolLogo" accept="image/png,image/jpeg,image/webp">
+<img id="logoPreview" class="logo-preview" alt="School logo preview">
+</div>
+</div>
+<div class="field"><label for="schoolName">School Name</label><input id="schoolName" type="text" placeholder="Enter School Name" required></div>
+<div class="field"><label for="principalName">Principal Name</label><input id="principalName" type="text" placeholder="Enter Principal Name"></div>
+<div class="field"><label for="schoolAddress">School Address</label><input id="schoolAddress" type="text" placeholder="Enter School Address"></div>
+<div class="field"><label for="schoolPhone">Phone Number</label><input id="schoolPhone" type="tel" placeholder="Enter Phone Number"></div>
+<div class="field"><label for="schoolEmail">Email Address</label><input id="schoolEmail" type="email" placeholder="Enter School Email"></div>
+<div class="field"><label for="schoolWebsite">Website</label><input id="schoolWebsite" type="url" placeholder="https://example.com"></div>
+<div class="field"><label for="academicSession">Academic Session</label><input id="academicSession" type="text" placeholder="2026-2027"></div>
+</div>
+<div class="actions"><button class="btn primary" type="submit">Save School Profile</button></div>
+<p class="message" id="saveMessage" role="status"></p>
+</form>
+</section>
+<h2 class="section-title" data-en="Education Management Modules" data-ur="تعلیمی انتظام کے شعبے">Education Management Modules</h2>
+<div class="module-grid">
+<section class="module" id="students"><div class="icon">👨‍🎓</div><h3>Students Management</h3><p>Manage student profiles and school records.</p><span class="tag">Available Below</span></section>
+<section class="module" id="teachers"><div class="icon">👨‍🏫</div><h3>Teachers Management</h3><p>Organize teacher profiles and information.</p><span class="tag">Coming Soon</span></section>
+<section class="module" id="exams"><div class="icon">📝</div><h3>Online Examinations</h3><p>Create tests, MCQs and examinations.</p><span class="tag">Coming Soon</span></section>
+<section class="module" id="worksheets"><div class="icon">📚</div><h3>Worksheet Generator</h3><p>Generate worksheets for different subjects.</p><span class="tag">Coming Soon</span></section>
+<section class="module" id="results"><div class="icon">📊</div><h3>Result Card Generator</h3><p>Create student marksheets and reports.</p><span class="tag">Coming Soon</span></section>
+<section class="module" id="lessons"><div class="icon">📖</div><h3>Teacher Lesson Planner</h3><p>Prepare daily and monthly lesson plans.</p><span class="tag">Coming Soon</span></section>
+</div>
+<section class="panel" id="student-management">
+<div class="heading">
+<h2 data-en="Student Management" data-ur="طلبہ کا انتظام">Student Management</h2>
+<p>Register, search, update and manage student records.</p>
+</div>
+<h3 class="student-title">Student Registration Form</h3>
+<p class="note" id="editModeNote">You are editing a student record. Update the details and save your changes.</p>
+<form id="studentForm" class="grid student-grid">
+<div class="field"><label for="studentName">Student Name</label><input type="text" id="studentName" placeholder="Enter Student Name" required></div>
+<div class="field"><label for="fatherName">Father Name</label><input type="text" id="fatherName" placeholder="Enter Father Name" required></div>
+<div class="field"><label for="rollNumber">Roll Number</label><input type="text" id="rollNumber" placeholder="Enter Roll Number" required></div>
+<div class="field">
+<label for="studentClass">Class</label>
+<select id="studentClass" required>
+<option value="">Select Class</option>
+<option>Class 1</option><option>Class 2</option><option>Class 3</option>
+<option>Class 4</option><option>Class 5</option><option>Class 6</option>
+<option>Class 7</option><option>Class 8</option>
+</select>
+</div>
+<div class="field"><label for="admissionDate">Admission Date</label><input type="date" id="admissionDate" required></div>
+<div class="actions">
+<button class="btn primary" id="saveStudentButton" type="submit">Save Student</button>
+<button class="btn" id="cancelEditButton" type="button" style="display:none">Cancel Edit</button>
+</div>
+</form>
+<h3 class="student-title">Students Records</h3>
+<div class="searchbar">
+<div class="searchbox">
+<span aria-hidden="true">⌕</span>
+<input class="search-input" id="studentSearch" type="search" placeholder="Search by student name, roll number, father name or class..." autocomplete="off">
+</div>
+<button class="btn" id="clearStudentSearch" type="button">Clear Search</button>
+</div>
+<div class="meta">
+<span id="studentCount"><strong>Total Students: 0 | Showing: 0</strong></span>
+<span id="studentSearchStatus">Showing all students</span>
+</div>
+<div class="table-wrap">
+<table id="studentsTable">
+<thead><tr><th>Roll No.</th><th>Student Name</th><th>Father Name</th><th>Class</th><th>Admission Date</th><th>Actions</th></tr></thead>
+<tbody id="studentsList"></tbody>
+</table>
+<div class="empty" id="noStudentsMessage">No student records yet. Add a student or change your search.</div>
+</div>
+</section>
+<footer class="footer">© 2026 EduSphere. All Rights Reserved.</footer>
+</main>
+</div>
 <script>
-let currentLanguage = "en";
+"use strict";
 
-function toggleLanguage() {
-
-  currentLanguage =
-    currentLanguage === "en" ? "ur" : "en";
-
-  document.documentElement.lang = currentLanguage;
-  document.documentElement.dir =
-    currentLanguage === "ur" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-en]").forEach(element => {
-    element.textContent = element.dataset[currentLanguage];
-  });
-
-}
-
-// =================================
-// EduSphere School Profile System
-// =================================
-
-const logoInput = document.getElementById("schoolLogo");
-const logoPreview = document.getElementById("logoPreview");
-
-let schoolLogoData = "";
-
-// Upload and preview school logo
-
-logoInput.addEventListener("change", function () {
-
-  const file = this.files[0];
-
-  if (!file) return;
-
-  if (file.size > 1024 * 1024) {
-    alert("Logo must be smaller than 1 MB.");
-    this.value = "";
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = function (event) {
-    schoolLogoData = event.target.result;
-    logoPreview.src = schoolLogoData;
-    logoPreview.style.display = "block";
-  };
-
-  reader.readAsDataURL(file);
-
-});
-
-// Save school information
-
-document.getElementById("schoolForm")
-  .addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    const profile = {
-
-      name: document.getElementById("schoolName").value,
-      principal: document.getElementById("principalName").value,
-      address: document.getElementById("schoolAddress").value,
-      phone: document.getElementById("schoolPhone").value,
-      email: document.getElementById("schoolEmail").value,
-      website: document.getElementById("schoolWebsite").value,
-      session: document.getElementById("academicSession").value,
-      logo: schoolLogoData
-
-    };
-
-    try {
-
-      localStorage.setItem(
-        "edusphere_school_profile",
-        JSON.stringify(profile)
-      );
-
-      document.getElementById("saveMessage").textContent =
-        "School Profile saved successfully!";
-
-    } catch (error) {
-
-      alert("Unable to save. Please use a smaller logo.");
-
-    }
-
-});
-
-// Load previously saved school information
-
-try {
-
-  const savedProfile = localStorage.getItem(
-    "edusphere_school_profile"
-  );
-
-  if (savedProfile) {
-
-    const profile = JSON.parse(savedProfile);
-
-    document.getElementById("schoolName").value =
-      profile.name || "";
-
-    document.getElementById("principalName").value =
-      profile.principal || "";
-
-    document.getElementById("schoolAddress").value =
-      profile.address || "";
-
-    document.getElementById("schoolPhone").value =
-      profile.phone || "";
-
-    document.getElementById("schoolEmail").value =
-      profile.email || "";
-
-    document.getElementById("schoolWebsite").value =
-      profile.website || "";
-
-    document.getElementById("academicSession").value =
-      profile.session || "";
-
-    if (profile.logo) {
-
-      schoolLogoData = profile.logo;
-      logoPreview.src = profile.logo;
-      logoPreview.style.display = "block";
-
-    }
-
-  }
-
-} catch (error) {
-
-  console.log("Could not load school profile.");
-
-}
-
-// Student Management System
+// Keep the existing storage keys so existing browser data can be reused.
+const STUDENTS_KEY = "edusphere_students";
+const SCHOOL_KEY = "edusphere_school_profile";
 
 const studentForm = document.getElementById("studentForm");
 const studentsList = document.getElementById("studentsList");
+const studentSearch = document.getElementById("studentSearch");
+const studentCount = document.getElementById("studentCount");
+const studentSearchStatus = document.getElementById("studentSearchStatus");
+const noStudentsMessage = document.getElementById("noStudentsMessage");
+const saveStudentButton = document.getElementById("saveStudentButton");
+const cancelEditButton = document.getElementById("cancelEditButton");
+const editModeNote = document.getElementById("editModeNote");
 
-let students = JSON.parse(
-    localStorage.getItem("edusphere_students") || "[]"
-);
+let editingId = null;
+let currentLanguage = "en";
 
-
-function displayStudents() {
-    studentsList.innerHTML = "";
-
-    students.forEach((student, index) => {
-        const row = document.createElement("tr");
-
-        [
-            student.rollNumber,
-            student.studentName,
-            student.fatherName,
-            student.studentClass,
-            student.admissionDate
-        ].forEach(value => {
-            const cell = document.createElement("td");
-            cell.textContent = value;
-            row.appendChild(cell);
-        });
-
-        // Action buttons
-        const actionCell = document.createElement("td");
-
-        // Edit Button
-        const editButton = document.createElement("button");
-        editButton.textContent = "Edit";
-        editButton.type = "button";
-
-        editButton.onclick = function() {
-            const name = prompt("Enter Student Name:", student.studentName);
-            if (name === null) return;
-
-            const father = prompt("Enter Father Name:", student.fatherName);
-            if (father === null) return;
-
-            const roll = prompt("Enter Roll Number:", student.rollNumber);
-            if (roll === null) return;
-
-            const studentClass = prompt("Enter Class:", student.studentClass);
-            if (studentClass === null) return;
-
-            student.studentName = name.trim();
-            student.fatherName = father.trim();
-            student.rollNumber = roll.trim();
-            student.studentClass = studentClass.trim();
-
-            localStorage.setItem(
-                "edusphere_students",
-                JSON.stringify(students)
-            );
-
-            displayStudents();
-        };
-
-        // Delete Button
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-        deleteButton.type = "button";
-
-        deleteButton.onclick = function() {
-            if (confirm("Are you sure you want to delete this student?")) {
-                students.splice(index, 1);
-
-                localStorage.setItem(
-                    "edusphere_students",
-                    JSON.stringify(students)
-                );
-
-                displayStudents();
-            }
-        };
-
-        actionCell.appendChild(editButton);
-        actionCell.appendChild(deleteButton);
-        row.appendChild(actionCell);
-
-        studentsList.appendChild(row);
-    });
+function createId() {
+return window.crypto && crypto.randomUUID ? crypto.randomUUID() :
+"student-" + Date.now() + "-" + Math.random().toString(16).slice(2);
 }
 
+function loadStudents() {
+try {
+const data = JSON.parse(localStorage.getItem(STUDENTS_KEY) || "[]");
+if (!Array.isArray(data)) return [];
+let needsSave = false;
+const result = data.map(student => {
+if (student.id) return student;
+needsSave = true;
+return {...student,id:createId()};
+});
+if (needsSave) localStorage.setItem(STUDENTS_KEY,JSON.stringify(result));
+return result;
+} catch(error) {
+console.error("Student data could not be loaded:",error);
+return [];
+}
+}
 
-studentForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+let students = loadStudents();
 
-    const student = {
-        studentName: document.getElementById("studentName").value.trim(),
-        fatherName: document.getElementById("fatherName").value.trim(),
-        rollNumber: document.getElementById("rollNumber").value.trim(),
-        studentClass: document.getElementById("studentClass").value,
-        admissionDate: document.getElementById("admissionDate").value
-    };
+function saveStudents() {
+try {
+localStorage.setItem(STUDENTS_KEY,JSON.stringify(students));
+return true;
+} catch(error) {
+alert("Could not save data in this browser. Please check browser storage.");
+console.error(error);
+return false;
+}
+}
 
-    if (Object.values(student).some(value => !value)) {
-        alert("Please fill all student details.");
-        return;
-    }
+function makeCell(value) {
+const td = document.createElement("td");
+td.textContent = String(value ?? "");
+return td;
+}
 
-    students.push(student);
+function getFilteredStudents() {
+const query = studentSearch.value.trim().toLocaleLowerCase();
+if (!query) return students;
+return students.filter(student => {
+const searchable = [
+student.rollNumber,
+student.studentName,
+student.fatherName,
+student.studentClass,
+student.admissionDate
+].join(" ").toLocaleLowerCase();
+return searchable.includes(query);
+});
+}
 
-    localStorage.setItem(
-        "edusphere_students",
-        JSON.stringify(students)
-    );
+function displayStudents() {
+const filtered = getFilteredStudents();
+studentsList.replaceChildren();
 
-    displayStudents();
+filtered.forEach(student => {
+const row = document.createElement("tr");
+row.append(
+makeCell(student.rollNumber),
+makeCell(student.studentName),
+makeCell(student.fatherName),
+makeCell(student.studentClass),
+makeCell(student.admissionDate)
+);
 
-    studentForm.reset();
+const actionCell = document.createElement("td");
+const buttons = document.createElement("div");
+buttons.className = "row-actions";
 
-    alert("Student record saved successfully!");
+const editButton = document.createElement("button");
+editButton.type = "button";
+editButton.className = "btn small";
+editButton.textContent = "Edit";
+editButton.addEventListener("click",() => editStudent(student.id));
+
+const deleteButton = document.createElement("button");
+deleteButton.type = "button";
+deleteButton.className = "btn small danger";
+deleteButton.textContent = "Delete";
+deleteButton.addEventListener("click",() => deleteStudent(student.id));
+
+buttons.append(editButton,deleteButton);
+actionCell.append(buttons);
+row.append(actionCell);
+studentsList.append(row);
 });
 
-// Display previously saved students
+studentCount.innerHTML = "<strong>Total Students: " + students.length +
+" | Showing: " + filtered.length + "</strong>";
+
+if (students.length === 0) {
+studentSearchStatus.textContent = "No student records have been added yet.";
+noStudentsMessage.textContent = "No student records yet. Use the form above to add the first student.";
+noStudentsMessage.style.display = "block";
+} else if (filtered.length === 0) {
+studentSearchStatus.textContent = "No matching records";
+noStudentsMessage.textContent = "No students found. Try another name or roll number.";
+noStudentsMessage.style.display = "block";
+} else {
+studentSearchStatus.textContent = studentSearch.value.trim() ? "Filtered results" : "Showing all students";
+noStudentsMessage.style.display = "none";
+}
+}
+
+function resetStudentForm() {
+studentForm.reset();
+editingId = null;
+saveStudentButton.textContent = "Save Student";
+cancelEditButton.style.display = "none";
+editModeNote.style.display = "none";
+}
+
+function editStudent(id) {
+const student = students.find(item => item.id === id);
+if (!student) return;
+
+editingId = id;
+document.getElementById("studentName").value = student.studentName || "";
+document.getElementById("fatherName").value = student.fatherName || "";
+document.getElementById("rollNumber").value = student.rollNumber || "";
+document.getElementById("studentClass").value = student.studentClass || "";
+document.getElementById("admissionDate").value = student.admissionDate || "";
+
+saveStudentButton.textContent = "Update Student";
+cancelEditButton.style.display = "inline-flex";
+editModeNote.style.display = "block";
+document.getElementById("student-management").scrollIntoView({behavior:"smooth"});
+document.getElementById("studentName").focus({preventScroll:true});
+}
+
+function deleteStudent(id) {
+const student = students.find(item => item.id === id);
+if (!student) return;
+
+if (!confirm("Are you sure you want to delete " + student.studentName + "? This action cannot be undone.")) return;
+
+const oldStudents = students;
+students = students.filter(item => item.id !== id);
+if (!saveStudents()) {
+students = oldStudents;
+return;
+}
+if (editingId === id) resetStudentForm();
 displayStudents();
-// Student Search Functionality
-document.getElementById("studentSearch").addEventListener("input", function () {
-    const searchValue = this.value.toLowerCase().trim();
+}
 
-    const rows = studentsList.querySelectorAll("tr");
+studentForm.addEventListener("submit",function(event) {
+event.preventDefault();
 
-    rows.forEach(row => {
-        const rowText = row.textContent.toLowerCase();
+const record = {
+studentName:document.getElementById("studentName").value.trim(),
+fatherName:document.getElementById("fatherName").value.trim(),
+rollNumber:document.getElementById("rollNumber").value.trim(),
+studentClass:document.getElementById("studentClass").value,
+admissionDate:document.getElementById("admissionDate").value
+};
 
-        row.style.display = rowText.includes(searchValue) ? "" : "none";
-    });
+if (Object.values(record).some(value => !value)) {
+alert("Please fill in all student details.");
+return;
+}
+
+const duplicate = students.some(student =>
+student.rollNumber.toLocaleLowerCase() === record.rollNumber.toLocaleLowerCase() &&
+student.id !== editingId
+);
+
+if (duplicate) {
+alert("This roll number already exists. Please enter a unique roll number.");
+document.getElementById("rollNumber").focus();
+return;
+}
+
+const wasEditing = Boolean(editingId);
+const oldStudents = students;
+
+if (wasEditing) {
+const index = students.findIndex(student => student.id === editingId);
+if (index === -1) {
+alert("Student record not found. Please refresh and try again.");
+resetStudentForm();
+return;
+}
+students = students.map((student,i) => i === index ? {...student,...record} : student);
+} else {
+students = [...students,{id:createId(),...record}];
+}
+
+if (!saveStudents()) {
+students = oldStudents;
+return;
+}
+
+resetStudentForm();
+displayStudents();
+alert(wasEditing ? "Student record updated successfully!" : "Student record saved successfully!");
 });
-</script>
 
+cancelEditButton.addEventListener("click",resetStudentForm);
+studentSearch.addEventListener("input",displayStudents);
+
+document.getElementById("clearStudentSearch").addEventListener("click",function() {
+studentSearch.value = "";
+displayStudents();
+studentSearch.focus();
+});
+
+// School Profile system: same key and same saved field names as before.
+const schoolForm = document.getElementById("schoolForm");
+const logoInput = document.getElementById("schoolLogo");
+const logoPreview = document.getElementById("logoPreview");
+let schoolLogoData = "";
+
+logoInput.addEventListener("change",function() {
+const file = this.files && this.files[0];
+if (!file) return;
+
+if (!["image/png","image/jpeg","image/webp"].includes(file.type)) {
+alert("Please choose a PNG, JPG or WEBP image.");
+this.value = "";
+return;
+}
+if (file.size > 1024 * 1024) {
+alert("Logo must be smaller than 1 MB.");
+this.value = "";
+return;
+}
+
+const reader = new FileReader();
+reader.onload = event => {
+schoolLogoData = event.target.result;
+logoPreview.src = schoolLogoData;
+logoPreview.style.display = "block";
+};
+reader.onerror = () => alert("Could not read this logo. Please try another image.");
+reader.readAsDataURL(file);
+});
+
+schoolForm.addEventListener("submit",function(event) {
+event.preventDefault();
+
+const profile = {
+name:document.getElementById("schoolName").value.trim(),
+principal:document.getElementById("principalName").value.trim(),
+address:document.getElementById("schoolAddress").value.trim(),
+phone:document.getElementById("schoolPhone").value.trim(),
+email:document.getElementById("schoolEmail").value.trim(),
+website:document.getElementById("schoolWebsite").value.trim(),
+session:document.getElementById("academicSession").value.trim(),
+logo:schoolLogoData
+};
+
+try {
+localStorage.setItem(SCHOOL_KEY,JSON.stringify(profile));
+document.getElementById("saveMessage").textContent = "School Profile saved successfully!";
+} catch(error) {
+alert("Unable to save profile. Please try a smaller logo.");
+console.error(error);
+}
+});
+
+function loadSchoolProfile() {
+try {
+const profile = JSON.parse(localStorage.getItem(SCHOOL_KEY) || "null");
+if (!profile) return;
+
+document.getElementById("schoolName").value = profile.name || "";
+document.getElementById("principalName").value = profile.principal || "";
+document.getElementById("schoolAddress").value = profile.address || "";
+document.getElementById("schoolPhone").value = profile.phone || "";
+document.getElementById("schoolEmail").value = profile.email || "";
+document.getElementById("schoolWebsite").value = profile.website || "";
+document.getElementById("academicSession").value = profile.session || "";
+
+if (profile.logo) {
+schoolLogoData = profile.logo;
+logoPreview.src = profile.logo;
+logoPreview.style.display = "block";
+}
+} catch(error) {
+console.error("Could not load school profile:",error);
+}
+}
+
+// Urdu / English switch.
+document.getElementById("languageToggle").addEventListener("click",function() {
+currentLanguage = currentLanguage === "en" ? "ur" : "en";
+document.documentElement.lang = currentLanguage;
+document.documentElement.dir = currentLanguage === "ur" ? "rtl" : "ltr";
+
+document.querySelectorAll("[data-en][data-ur]").forEach(element => {
+element.textContent = element.dataset[currentLanguage];
+});
+});
+
+// Active navigation style.
+document.querySelectorAll(".menu a").forEach(link => {
+link.addEventListener("click",function() {
+document.querySelectorAll(".menu a").forEach(item => item.classList.remove("active"));
+this.classList.add("active");
+});
+});
+
+loadSchoolProfile();
+displayStudents();
+</script>
 </body>
 </html>
